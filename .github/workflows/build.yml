@@ -1,3 +1,4 @@
+
 name: Build Kay's Notes APK
 
 on:
@@ -5,18 +6,21 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-22.04
 
     steps:
-      -  name: Ambil kode aplikasi
-         uses: actions/checkout@v4
-         with:
-           ref: main
+      - name: Ambil kode aplikasi
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
-   
-      name: Siapkan Python
+      - name: Siapkan Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -39,3 +43,4 @@ jobs:
         with:
           name: Kay-s-Notes-APK
           path: bin/*.apk
+          
